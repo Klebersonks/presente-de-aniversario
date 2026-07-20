@@ -1,0 +1,110 @@
+:root {
+    --puzzle-size: 300px;
+    --piece-size: 100px;
+    --cor-fundo: #1a1a24;      /* Preto suave/fundo escuro */
+    --cor-roxa: #b577ff;      /* Roxo fofo/pastel */
+    --cor-roxa-escura: #7a3cc2; /* Roxo mais escuro para detalhes */
+    --cor-texto: #f0f0f5;     /* Texto claro */
+    --cor-card: #252538;      /* Fundo dos blocos de texto */
+}
+
+@media (max-width: 360px) {
+    :root {
+        --puzzle-size: 240px;
+        --piece-size: 80px;
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    text-align: center;
+    padding: 15px;
+    margin: 0;
+    touch-action: manipulation; 
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: var(--cor-roxa);
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(181, 119, 255, 0.4); /* Brilho fofo no título */
+}
+
+.mensagem-inicial {
+    max-width: 500px;
+    margin: 0 auto;
+    font-size: 1rem;
+    padding: 15px;
+    background-color: var(--cor-card);
+    border-radius: 15px;
+    border: 1px solid rgba(181, 119, 255, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#puzzle-container {
+    width: var(--puzzle-size);
+    height: var(--puzzle-size);
+    margin: 25px auto;
+    border: 5px solid var(--cor-roxa);
+    border-radius: 18px; /* Cantos bem arredondados e fofos */
+    display: grid;
+    grid-template-columns: repeat(3, var(--piece-size));
+    grid-template-rows: repeat(3, var(--piece-size));
+    background-color: var(--cor-fundo);
+    box-shadow: 0 8px 25px rgba(181, 119, 255, 0.25);
+    overflow: hidden; /* Garante que as peças sigam o arredondado do container */
+}
+
+.puzzle-piece {
+    width: var(--piece-size);
+    height: var(--piece-size);
+    border: 1.5px solid var(--cor-fundo); /* Linha divisória fina */
+    box-sizing: border-box;
+    cursor: pointer;
+    background-image: url('sua-foto.jpeg');
+    background-size: var(--puzzle-size) var(--puzzle-size);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/* Efeito fofo ao passar o mouse ou tocar */
+.puzzle-piece:active {
+    transform: scale(0.95);
+    filter: brightness(1.2);
+}
+
+.hidden {
+    display: none;
+}
+
+#mensagem-secreta {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    background-color: var(--cor-card);
+    border-radius: 20px;
+    border: 2px solid var(--cor-roxa);
+    box-shadow: 0px 8px 30px rgba(181, 119, 255, 0.3);
+    animation: fadeIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animação mais suave/elástica */
+}
+
+#mensagem-secreta h2 {
+    color: var(--cor-roxa);
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+#mensagem-secreta p {
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
